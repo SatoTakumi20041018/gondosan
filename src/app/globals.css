@@ -2,32 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: #0a0f1a;
+  color: #f1f5f9;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0f1a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-cyan-500 hover:bg-cyan-400 text-white font-medium px-6 py-2.5 rounded-lg
+           transition-all duration-200 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/30;
   }
+  .btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-6 py-2.5 rounded-lg
+           transition-all duration-200 border border-slate-600;
+  }
+  .card {
+    @apply bg-slate-800/50 border border-slate-700/50 rounded-xl p-6
+           backdrop-blur-sm transition-all duration-200;
+  }
+  .card-hover {
+    @apply card hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5
+           hover:-translate-y-0.5 cursor-pointer;
+  }
+  .input-field {
+    @apply w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5
+           text-slate-200 placeholder-slate-400
+           focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500
+           transition-all duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-cyan {
+    @apply badge bg-cyan-500/20 text-cyan-400;
+  }
+  .badge-green {
+    @apply badge bg-emerald-500/20 text-emerald-400;
+  }
+  .badge-yellow {
+    @apply badge bg-yellow-500/20 text-yellow-400;
+  }
+  .badge-red {
+    @apply badge bg-red-500/20 text-red-400;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-white mb-6;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-white;
+  }
+  .stat-label {
+    @apply text-sm text-slate-400 mt-1;
+  }
+}
+
+.room-cell:hover {
+  filter: brightness(1.2);
+  cursor: pointer;
+}
+
+.equipment-dot {
+  transition: all 0.2s ease;
+}
+.equipment-dot:hover {
+  transform: scale(1.5);
+  filter: drop-shadow(0 0 4px currentColor);
 }
